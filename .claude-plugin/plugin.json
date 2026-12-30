@@ -1,0 +1,111 @@
+{
+  "name": "prompt-cache-control",
+  "version": "0.2.0",
+  "description": "Prompt-cache meter above the Claude Code prompt: how many tokens each request read from, wrote to and sent past the cache, a live countdown to the cache's expiry, and what to do about it (keep going, compact or clear). The TTL follows Claude Code's own rules for your account (1 hour on a Claude subscription, 5 minutes on an API key, cloud provider or usage credits, plus the TTL variables and setting) and corrects itself from request timing. When Claude Code will compact an idle conversation by itself, it counts down to that too. /cache opens a per-turn table. This fork also keeps a 1-hour cache warm in the background while you are away. The interface speaks English, Ukrainian, German and Russian.",
+  "author": {
+    "name": "claude-code-templates",
+    "url": "https://www.aitmpl.com"
+  },
+  "repository": "https://github.com/delorostislavbiz/prompt-cache-control",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "keywords": [
+    "mod",
+    "function-hooks",
+    "observability",
+    "prompt-caching",
+    "cost"
+  ],
+  "userConfig": {
+    "ttl": {
+      "type": "string",
+      "title": "Cache lifetime",
+      "description": "How long the cache lives after a request: auto follows Claude Code's own rules (FORCE_PROMPT_CACHING_5M, CLAUDE_CODE_PROMPT_CACHE_TTL, the promptCacheTtl setting, ENABLE_PROMPT_CACHING_1H, then 1 hour on a Claude subscription and 5 minutes on an API key, cloud provider or usage credits) and corrects itself from request timing; 5m or 1h pins it",
+      "default": "auto",
+      "options": [
+        "auto",
+        "5m",
+        "1h"
+      ]
+    },
+    "warnSeconds": {
+      "type": "number",
+      "title": "Warn before expiry (s)",
+      "description": "Seconds left on the countdown at which the band turns yellow and a toast reminds you the cache is about to lapse",
+      "default": 60
+    },
+    "compactAtTokens": {
+      "type": "number",
+      "title": "Large context (tokens)",
+      "description": "From this prompt size up, an expired cache suggests /compact (or /clear) before you pay to write the whole prefix again",
+      "default": 100000
+    },
+    "band": {
+      "type": "boolean",
+      "title": "Band above the prompt",
+      "description": "Show the meter as a row above the prompt",
+      "default": true
+    },
+    "status": {
+      "type": "boolean",
+      "title": "Status line entry",
+      "description": "Also pin a short entry (hit rate and countdown) under the prompt",
+      "default": false
+    },
+    "toast": {
+      "type": "boolean",
+      "title": "Toast near expiry",
+      "description": "Toasts as the cache lapses: at the warning threshold, then at 10, 3, 2 and 1 seconds, once per cache entry each (only for prompts of 20k tokens or more)",
+      "default": true
+    },
+    "idleCompact": {
+      "type": "boolean",
+      "title": "Idle compaction",
+      "description": "When Claude Code will compact a large conversation by itself before its 1-hour cache lapses (Claude Code 2.1.290+), count down to that moment in the band and say when it happened",
+      "default": true
+    },
+    "warm": {
+      "type": "boolean",
+      "title": "Keep-warm",
+      "description": "Shortly before a 1-hour cache expires, the mod sends a short background request outside the chat, which keeps the cache for another hour. Uses your plan or API budget",
+      "default": true
+    },
+    "warmBeforeSeconds": {
+      "type": "number",
+      "title": "Keep-warm: seconds before expiry",
+      "description": "How many seconds before the cache expires the background request is sent",
+      "default": 300
+    },
+    "warmMax": {
+      "type": "number",
+      "title": "Keep-warm: times in a row",
+      "description": "How many keep-warm requests to send in a row without a message from you. Your message starts the count over",
+      "default": 16
+    },
+    "warmMinTokens": {
+      "type": "number",
+      "title": "Keep-warm: conversation size (tokens)",
+      "description": "Keep warm only conversations of this size and up: a small one is cheap to write again",
+      "default": 100000
+    },
+    "warmText": {
+      "type": "string",
+      "title": "Keep-warm: request text",
+      "description": "What the background request asks. Empty: a short text in the mod's language",
+      "default": ""
+    },
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "The mod's language. auto follows Claude Code's language setting, and is English when that is not set or is another language",
+      "default": "auto",
+      "options": [
+        "auto",
+        "en",
+        "uk",
+        "de",
+        "ru"
+      ]
+    }
+  }
+}

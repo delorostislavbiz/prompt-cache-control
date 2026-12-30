@@ -1,0 +1,12 @@
+{
+  "name": "prompt-cache-control",
+  "owner": { "name": "delorostislavbiz" },
+  "description": "Prompt-cache meter for Claude Code with a background keep-warm",
+  "plugins": [
+    {
+      "name": "prompt-cache-control",
+      "source": "./",
+      "description": "Prompt-cache meter with a background keep-warm: shows how long the cache still lives and extends it while you are away"
+    }
+  ]
+}
